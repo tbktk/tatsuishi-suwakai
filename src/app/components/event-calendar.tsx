@@ -57,16 +57,16 @@ function EventCard({ event, now }: { event: CommunityEvent; now: number }) {
             {timeLabel.format(new Date(event.endAt))}
           </dd>
         </div>
-        <div className="flex gap-4">
-          <dt className="shrink-0 font-bold">主催</dt>
-          <dd>{event.organizer}</dd>
-        </div>
         {event.location && (
           <div className="flex gap-4">
             <dt className="shrink-0 font-bold">場所</dt>
             <dd>{event.location}</dd>
           </div>
         )}
+        <div className="flex gap-4">
+          <dt className="shrink-0 font-bold">主催</dt>
+          <dd>{event.organizer}</dd>
+        </div>
         {event.notes && (
           <div className="flex gap-4">
             <dt className="shrink-0 font-bold">案内</dt>
