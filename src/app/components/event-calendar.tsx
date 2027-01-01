@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   type CommunityEvent,
-  dateLabel,
-  eventDateKey,
+  eventDateLabel,
+  eventIncludesDate,
   eventStatus,
   events,
+  eventTimeLabel,
   jstDateKey,
-  timeLabel,
   upcomingEvents,
 } from "@/lib/events";
 
@@ -26,6 +26,7 @@ function useCurrentTime() {
 
 function EventCard({ event, now }: { event: CommunityEvent; now: number }) {
   const status = eventStatus(event, now);
+  const time = eventTimeLabel(event);
   return (
     <article
       id={event.id}
@@ -33,10 +34,10 @@ function EventCard({ event, now }: { event: CommunityEvent; now: number }) {
     >
       <div className="flex flex-wrap items-center gap-3">
         <time
-          dateTime={event.startAt}
+          dateTime={event.startDate}
           className="text-sm font-bold text-[#244f60]"
         >
-          {dateLabel.format(new Date(event.startAt))}
+          {eventDateLabel(event)}
         </time>
         <span
           className={`rounded-full px-3 py-1 text-xs font-bold ${
@@ -49,31 +50,28 @@ function EventCard({ event, now }: { event: CommunityEvent; now: number }) {
         </span>
       </div>
       <h3 className="mt-3 text-xl font-black">{event.name}</h3>
-      <dl className="mt-4 space-y-2 text-sm leading-6 text-[#44535b]">
-        <div className="flex gap-4">
-          <dt className="shrink-0 font-bold">時間</dt>
-          <dd>
-            {timeLabel.format(new Date(event.startAt))}〜
-            {timeLabel.format(new Date(event.endAt))}
-          </dd>
-        </div>
-        {event.location && (
-          <div className="flex gap-4">
-            <dt className="shrink-0 font-bold">場所</dt>
-            <dd>{event.location}</dd>
-          </div>
-        )}
-        <div className="flex gap-4">
-          <dt className="shrink-0 font-bold">主催</dt>
-          <dd>{event.organizer}</dd>
-        </div>
-        {event.notes && (
-          <div className="flex gap-4">
-            <dt className="shrink-0 font-bold">案内</dt>
-            <dd className="whitespace-pre-line">{event.notes}</dd>
-          </div>
-        )}
-      </dl>
+      {(time || event.location || event.notes) && (
+        <dl className="mt-4 space-y-2 text-sm leading-6 text-[#44535b]">
+          {time && (
+            <div className="flex gap-4">
+              <dt className="shrink-0 font-bold">時間</dt>
+              <dd>{time}</dd>
+            </div>
+          )}
+          {event.location && (
+            <div className="flex gap-4">
+              <dt className="shrink-0 font-bold">場所</dt>
+              <dd>{event.location}</dd>
+            </div>
+          )}
+          {event.notes && (
+            <div className="flex gap-4">
+              <dt className="shrink-0 font-bold">案内</dt>
+              <dd className="whitespace-pre-line">{event.notes}</dd>
+            </div>
+          )}
+        </dl>
+      )}
     </article>
   );
 }
@@ -130,8 +128,9 @@ export function EventCalendar() {
   const [year, monthNumber] = month.split("-").map(Number);
   const firstWeekday = new Date(Date.UTC(year, monthNumber - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
-  const monthEvents = events.filter((event) =>
-    eventDateKey(event).startsWith(month),
+  const monthEvents = events.filter(
+    (event) =>
+      event.startDate <= `${month}-${days}` && event.endDate >= `${month}-01`,
   );
   const dayCount = Math.ceil((firstWeekday + days) / 7) * 7;
 
@@ -196,8 +195,8 @@ export function EventCalendar() {
                 />
               );
             }
-            const dayEvents = monthEvents.filter(
-              (event) => eventDateKey(event) === date,
+            const dayEvents = monthEvents.filter((event) =>
+              eventIncludesDate(event, date),
             );
             const isToday = date === today;
             const dayContent = (
