@@ -34,3 +34,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 行事カレンダー
+
+`public/data/events.json` が行事データの正本です。行事を追加・変更すると、
+トップページの開催予定と `/events/` の月別カレンダー・行事一覧に反映されます。
+GitHub Pages での公開JSONは `/tatsuishi-suwakai/data/events.json` です。
+将来の通知処理でも同じデータを参照できます。
+
+- `id`：行事ごとの一意で変更しない識別子
+- `name`：行事名
+- `startAt` / `endAt`：開始・終了日時（ISO 8601、日本時間は `+09:00`）
+- `organizer`：主催者
+- `location` / `notes`：場所・案内事項（未確認の場合は `null`）
+
+終了済みの行事もJSONから削除せず、月別カレンダー・一覧に残します。

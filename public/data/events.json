@@ -1,0 +1,20 @@
+[
+  {
+    "id": "2027-01-01-new-year",
+    "name": "新年拝賀式",
+    "startAt": "2027-01-01T09:00:00+09:00",
+    "endAt": "2027-01-01T09:30:00+09:00",
+    "location": null,
+    "organizer": "自治会",
+    "notes": null
+  },
+  {
+    "id": "2027-01-10-torioi",
+    "name": "鳥追い祭り・お炊き上げ",
+    "startAt": "2027-01-10T09:00:00+09:00",
+    "endAt": "2027-01-10T12:00:00+09:00",
+    "location": null,
+    "organizer": "自治会",
+    "notes": null
+  }
+]
