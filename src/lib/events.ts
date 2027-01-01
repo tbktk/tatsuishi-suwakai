@@ -3,18 +3,21 @@ import eventData from "../../public/data/events.json";
 export type CommunityEvent = {
   id: string;
   name: string;
-  startAt: string;
-  endAt: string;
+  startDate: string;
+  endDate: string;
+  startTime: string | null;
+  endTime: string | null;
   location: string | null;
-  organizer: string;
   notes: string | null;
 };
 
 export const events: CommunityEvent[] = [...eventData].sort(
-  (a, b) => Date.parse(a.startAt) - Date.parse(b.startAt),
+  (a, b) =>
+    a.startDate.localeCompare(b.startDate) ||
+    (a.startTime ?? "99:99").localeCompare(b.startTime ?? "99:99"),
 );
 
-export const dateLabel = new Intl.DateTimeFormat("ja-JP", {
+const dateLabel = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
   year: "numeric",
   month: "long",
@@ -22,27 +25,64 @@ export const dateLabel = new Intl.DateTimeFormat("ja-JP", {
   weekday: "short",
 });
 
-export const timeLabel = new Intl.DateTimeFormat("ja-JP", {
+const shortDateLabel = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
-  hour: "numeric",
-  minute: "2-digit",
-  hourCycle: "h23",
+  month: "long",
+  day: "numeric",
+  weekday: "short",
 });
+
+function dateAtJst(date: string) {
+  return new Date(`${date}T00:00:00+09:00`);
+}
+
+export function eventDateLabel(event: CommunityEvent) {
+  const start = dateLabel.format(dateAtJst(event.startDate));
+  if (event.startDate === event.endDate) return start;
+  const endFormatter =
+    event.startDate.slice(0, 4) === event.endDate.slice(0, 4)
+      ? shortDateLabel
+      : dateLabel;
+  return `${start}〜${endFormatter.format(dateAtJst(event.endDate))}`;
+}
+
+export function eventTimeLabel(event: CommunityEvent) {
+  const start = event.startTime?.replace(/^0/, "");
+  const end = event.endTime?.replace(/^0/, "");
+  if (start && end) return `${start}〜${end}`;
+  if (start) return `${start}〜`;
+  if (end) return `〜${end}`;
+  return null;
+}
 
 export function jstDateKey(timestamp: number) {
   return new Date(timestamp + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-export function eventDateKey(event: CommunityEvent) {
-  return jstDateKey(Date.parse(event.startAt));
+export function eventIncludesDate(event: CommunityEvent, date: string) {
+  return event.startDate <= date && date <= event.endDate;
 }
 
 export function eventStatus(event: CommunityEvent, now: number) {
-  if (now >= Date.parse(event.endAt)) return "終了";
-  if (now >= Date.parse(event.startAt)) return "開催中";
-  return "開催予定";
+  const today = jstDateKey(now);
+  if (
+    today > event.endDate ||
+    (event.endTime &&
+      now >= Date.parse(`${event.endDate}T${event.endTime}:00+09:00`))
+  ) {
+    return "終了";
+  }
+  if (
+    today < event.startDate ||
+    (event.startTime &&
+      now < Date.parse(`${event.startDate}T${event.startTime}:00+09:00`))
+  ) {
+    return "開催予定";
+  }
+  if (event.startTime && event.endTime) return "開催中";
+  return event.startDate === event.endDate ? "本日" : "開催期間";
 }
 
 export function upcomingEvents(now: number) {
-  return events.filter((event) => Date.parse(event.endAt) > now);
+  return events.filter((event) => eventStatus(event, now) !== "終了");
 }

@@ -2,28 +2,191 @@
   {
     "id": "2027-01-01-new-year",
     "name": "新年拝賀式",
-    "startAt": "2027-01-01T09:00:00+09:00",
-    "endAt": "2027-01-01T09:30:00+09:00",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-01",
+    "startTime": "09:00",
+    "endTime": "09:30",
     "location": "諏訪神社",
-    "organizer": "自治会",
     "notes": null
   },
   {
     "id": "2027-01-10-torioi",
     "name": "鳥追い祭り・お炊き上げ",
-    "startAt": "2027-01-10T09:00:00+09:00",
-    "endAt": "2027-01-10T12:00:00+09:00",
+    "startDate": "2027-01-10",
+    "endDate": "2027-01-10",
+    "startTime": "09:00",
+    "endTime": "12:00",
     "location": "諏訪神社および各戸",
-    "organizer": "自治会",
     "notes": null
   },
   {
     "id": "2027-01-17-recyclables-1",
     "name": "第1回有価物回収",
-    "startAt": "2027-01-17T09:00:00+09:00",
-    "endAt": "2027-01-17T10:00:00+09:00",
+    "startDate": "2027-01-17",
+    "endDate": "2027-01-17",
+    "startTime": "09:00",
+    "endTime": "10:00",
     "location": null,
-    "organizer": "諏訪会",
+    "notes": null
+  },
+  {
+    "id": "2027-03-21-recyclables-2",
+    "name": "第2回有価物回収",
+    "startDate": "2027-03-21",
+    "endDate": "2027-03-21",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-04-04-cherry-blossom",
+    "name": "観桜会",
+    "startDate": "2027-04-04",
+    "endDate": "2027-04-04",
+    "startTime": "11:00",
+    "endTime": "14:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-05-09-softball",
+    "name": "総社地区ソフトボール大会",
+    "startDate": "2027-05-09",
+    "endDate": "2027-05-09",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-05-16-recyclables-3",
+    "name": "第3回有価物回収",
+    "startDate": "2027-05-16",
+    "endDate": "2027-05-16",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-06-13-indiaca",
+    "name": "総社地区インディアカ大会",
+    "startDate": "2027-06-13",
+    "endDate": "2027-06-13",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-07-18-recyclables-4",
+    "name": "第4回有価物回収",
+    "startDate": "2027-07-18",
+    "endDate": "2027-07-18",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-08-07-summer-festival",
+    "name": "納涼祭",
+    "startDate": "2027-08-07",
+    "endDate": "2027-08-07",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-09-19-recyclables-5",
+    "name": "第5回有価物回収",
+    "startDate": "2027-09-19",
+    "endDate": "2027-09-19",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-09-25-autumn-festival",
+    "name": "諏訪神社秋季例大祭",
+    "startDate": "2027-09-25",
+    "endDate": "2027-09-26",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-10-03-sports-day",
+    "name": "総社地区市民運動会",
+    "startDate": "2027-10-03",
+    "endDate": "2027-10-03",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-10-09-maebashi-festival",
+    "name": "前橋まつり",
+    "startDate": "2027-10-09",
+    "endDate": "2027-10-09",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-11-21-recyclables-6",
+    "name": "第6回有価物回収",
+    "startDate": "2027-11-21",
+    "endDate": "2027-11-21",
+    "startTime": "09:00",
+    "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-11-28-soft-volleyball",
+    "name": "総社地区ソフトバレーボール大会",
+    "startDate": "2027-11-28",
+    "endDate": "2027-11-28",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-12-05-annual-meeting",
+    "name": "総会・忘年会",
+    "startDate": "2027-12-05",
+    "endDate": "2027-12-05",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-12-12-community-center-cleaning",
+    "name": "立石公民館清掃",
+    "startDate": "2027-12-12",
+    "endDate": "2027-12-12",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-12-26-shrine-cleaning",
+    "name": "諏訪神社清掃（奉納吟練習）",
+    "startDate": "2027-12-26",
+    "endDate": "2027-12-26",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
     "notes": null
   }
 ]
