@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UpcomingEvents } from "./components/event-calendar";
 
 const assetBasePath =
   process.env.GITHUB_ACTIONS === "true" ? "/tatsuishi-suwakai" : "";
@@ -86,6 +87,8 @@ export default function Home() {
           COMMUNITY / FESTIVAL / CONNECTION
         </p>
       </section>
+
+      <UpcomingEvents />
 
       <section
         id="about"

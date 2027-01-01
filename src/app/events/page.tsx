@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EventCalendar } from "../components/event-calendar";
 
 export const metadata: Metadata = {
   title: "行事・活動 | 立石諏訪会",
-  description:
-    "立石諏訪会の行事・活動をご案内します。前橋まつりの神輿かつぎなど。",
+  description: "立石諏訪会の行事カレンダーと地域活動をご案内します。",
 };
 
 export default function EventsPage() {
@@ -29,9 +29,11 @@ export default function EventsPage() {
         </p>
         <h1 className="mt-4 text-4xl font-black sm:text-5xl">行事・活動</h1>
         <p className="mt-5 max-w-2xl leading-8 text-[#51616a]">
-          立石諏訪会の地域行事や活動をご紹介します。行事の詳細は各ページからご覧いただけます。
+          立石諏訪会や自治会の行事予定を月別にご確認いただけます。
         </p>
+        <EventCalendar />
         <div className="mt-12">
+          <h2 className="mb-5 text-2xl font-black">過去の活動記録</h2>
           <Link
             href="/events/mikoshi"
             className="group block rounded-2xl border border-[#dce4e7] bg-white p-7 transition hover:border-[#6d95a3] hover:shadow-lg sm:p-10"
