@@ -16,5 +16,14 @@
     "location": null,
     "organizer": "自治会",
     "notes": null
+  },
+  {
+    "id": "2027-01-17-recyclables-1",
+    "name": "第1回有価物回収",
+    "startAt": "2027-01-17T09:00:00+09:00",
+    "endAt": "2027-01-17T10:00:00+09:00",
+    "location": null,
+    "organizer": "未確認",
+    "notes": null
   }
 ]
