@@ -9,6 +9,7 @@ export type CommunityEvent = {
   endTime: string | null;
   location: string | null;
   notes: string | null;
+  attendanceEnabled?: boolean;
 };
 
 export const events: CommunityEvent[] = [...eventData].sort(
