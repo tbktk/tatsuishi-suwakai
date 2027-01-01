@@ -72,6 +72,14 @@ function EventCard({ event, now }: { event: CommunityEvent; now: number }) {
           )}
         </dl>
       )}
+      {event.attendanceEnabled && status !== "終了" && (
+        <Link
+          href={`/events/attendance/${event.id}/`}
+          className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#244f60] px-4 py-3 font-bold text-white sm:w-auto"
+        >
+          出欠を回答する
+        </Link>
+      )}
     </article>
   );
 }

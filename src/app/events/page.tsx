@@ -32,6 +32,14 @@ export default function EventsPage() {
           立石諏訪会や自治会の行事予定を月別にご確認いただけます。
         </p>
         <EventCalendar />
+        <p className="mt-6 text-sm text-[#51616a]">
+          <a
+            href="https://windshift.jp/suwakai/attendance-admin"
+            className="font-bold text-[#244f60] underline underline-offset-4"
+          >
+            役員専用：出欠確認
+          </a>
+        </p>
         <div className="mt-12">
           <h2 className="mb-5 text-2xl font-black">過去の活動記録</h2>
           <Link
