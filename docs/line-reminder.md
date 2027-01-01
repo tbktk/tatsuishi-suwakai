@@ -28,3 +28,15 @@
 `python3 scripts/test-line-reminder.py` は合成データとモックだけを用いる。実LINEのWebhook、既存Ubuntuポート・経路、認証、残り通数、接続先、実際の自動通知は本人環境での受入が必要。試行中に設定エラーが起きた場合は、ログと確認された状態を共有し、秘密値を送らない。
 
 参照：[LINEグループトーク](https://developers.line.biz/ja/docs/messaging-api/group-chats/)、[Webhook署名](https://developers.line.biz/ja/docs/messaging-api/verify-webhook-signature/)、[Push API・リトライキー](https://developers.line.biz/en/docs/messaging-api/retrying-api-request/)、[Tailscale Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel)。
+
+## 2027-01-01 15:24 JST：検証用LINE実通信の受入結果
+
+実行者による検証用グループでの通知受信確認と端末出力の報告に基づき、既存Ubuntu上の自動送信の実証を合格とする。
+
+- `PAIRING=PASS`：検証グループのペアリング成功。
+- `EXISTING_ROUTES_RESTORED=PASS`：ペアリング経路の終了と既存Funnel経路の復元成功。
+- `QUOTA_CHECK=PASS`：無料配信枠の判定成功。
+- `LINE_PUSH_ACCEPTED=PASS`：LINE Push API受付成功。
+- 実際の検証用グループへの通知到着も実行者が確認。API受付とは区別して記録する。
+
+この結果により本番接続準備へ進む。専用本番アカウントのペアリング、2027-01-09 18:00 JSTの実行予定登録、同日の本番受信は未確認。検証用Webhookは利用終了後に無効化し、本番用のペアリング後も無効化する。認証情報・グループIDは記録しない。
