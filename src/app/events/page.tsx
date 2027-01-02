@@ -34,10 +34,10 @@ export default function EventsPage() {
         <EventCalendar />
         <p className="mt-6 text-sm text-[#51616a]">
           <a
-            href="https://windshift.jp/suwakai/attendance-admin"
+            href="https://windshift.jp/suwakai/officers"
             className="font-bold text-[#244f60] underline underline-offset-4"
           >
-            役員専用：出欠確認
+            役員専用メニュー
           </a>
         </p>
         <div className="mt-12">
