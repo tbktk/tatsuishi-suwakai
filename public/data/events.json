@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-13-community-center-cleaning",
+    "name": "立石公民館清掃",
+    "startDate": "2026-12-13",
+    "endDate": "2026-12-13",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2026-12-27-shrine-cleaning",
+    "name": "諏訪神社清掃（奉納吟練習）",
+    "startDate": "2026-12-27",
+    "endDate": "2026-12-27",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
     "id": "2027-01-01-new-year",
     "name": "新年拝賀式",
     "startDate": "2027-01-01",
@@ -7,7 +27,7 @@
     "startTime": "09:00",
     "endTime": "09:30",
     "location": "諏訪神社",
-    "notes": null
+    "notes": "奉納吟あり"
   },
   {
     "id": "2027-01-10-torioi",
@@ -33,8 +53,8 @@
   {
     "id": "2027-03-21-recyclables-2",
     "name": "第2回有価物回収",
-    "startDate": "2027-03-21",
-    "endDate": "2027-03-21",
+    "startDate": "2027-03-14",
+    "endDate": "2027-03-14",
     "startTime": "09:00",
     "endTime": "10:00",
     "location": null,
@@ -67,6 +87,16 @@
     "endDate": "2027-05-16",
     "startTime": "09:00",
     "endTime": "10:00",
+    "location": null,
+    "notes": null
+  },
+  {
+    "id": "2027-05-16-children-gathering",
+    "name": "ふれあいのびゆくこどものつどい",
+    "startDate": "2027-05-16",
+    "endDate": "2027-05-16",
+    "startTime": null,
+    "endTime": null,
     "location": null,
     "notes": null
   },
@@ -118,7 +148,7 @@
     "startTime": null,
     "endTime": null,
     "location": null,
-    "notes": null
+    "notes": "9月26日 本祭り"
   },
   {
     "id": "2027-10-03-sports-day",
@@ -132,7 +162,7 @@
   },
   {
     "id": "2027-10-09-maebashi-festival",
-    "name": "前橋まつり",
+    "name": "前橋まつり神輿渡御",
     "startDate": "2027-10-09",
     "endDate": "2027-10-09",
     "startTime": null,
@@ -141,10 +171,20 @@
     "notes": null
   },
   {
+    "id": "2027-10-24-cultural-festival",
+    "name": "総社地区文化祭",
+    "startDate": "2027-10-24",
+    "endDate": "2027-10-24",
+    "startTime": null,
+    "endTime": null,
+    "location": null,
+    "notes": null
+  },
+  {
     "id": "2027-11-21-recyclables-6",
     "name": "第6回有価物回収",
-    "startDate": "2027-11-21",
-    "endDate": "2027-11-21",
+    "startDate": "2027-11-14",
+    "endDate": "2027-11-14",
     "startTime": "09:00",
     "endTime": "10:00",
     "location": null,
